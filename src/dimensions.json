@@ -1,0 +1,66 @@
+{
+  "terrain.svg": [
+    900,
+    485
+  ],
+  "supervisor_odom_speed_comparison.png": [
+    2700,
+    1500
+  ],
+  "supervisor_duration_comparison.png": [
+    2700,
+    1500
+  ],
+  "supervisor_mean_risk_comparison.png": [
+    2700,
+    1500
+  ],
+  "supervisor_mean_roughness_comparison.png": [
+    2700,
+    1500
+  ],
+  "trajectory.png": [
+    1800,
+    712
+  ],
+  "hardware-running.jpg": [
+    960,
+    1280
+  ],
+  "hardware-idle.jpg": [
+    960,
+    1280
+  ],
+  "serial-capture.png": [
+    504,
+    249
+  ],
+  "circuit-schematic.png": [
+    885,
+    686
+  ],
+  "gui-analytics.png": [
+    1919,
+    1015
+  ],
+  "line-states.png": [
+    1760,
+    584
+  ],
+  "figure_1_arbitration.png": [
+    1200,
+    500
+  ],
+  "fitness.png": [
+    1760,
+    768
+  ],
+  "descriptor-comparison.png": [
+    1590,
+    558
+  ],
+  "regression-feature-importance.jpg": [
+    1051,
+    663
+  ]
+}

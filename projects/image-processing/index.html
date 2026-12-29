@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconstructing a shape in MATLAB | Afwadh Vezhapilly Basheer</title>
+<meta name="description" content="I traced a cross and reconstructed its outline using progressively more Fourier coefficients. Ten coefficients recovered the 44-point boundary with 0.017 pixels of RMS error.">
+<meta name="theme-color" content="#081315"><link rel="canonical" href="https://afwadh4701.github.io/projects/image-processing/">
+<meta property="og:title" content="Reconstructing a shape in MATLAB | Afwadh Vezhapilly Basheer"><meta property="og:type" content="article">
+<meta property="og:description" content="I traced a cross and reconstructed its outline using progressively more Fourier coefficients. Ten coefficients recovered the 44-point boundary with 0.017 pixels of RMS error."><meta property="og:url" content="https://afwadh4701.github.io/projects/image-processing/">
+<meta property="og:image" content="https://afwadh4701.github.io/media/share.png"><meta property="og:image:alt" content="Afwadh Vezhapilly Basheer and a technical illustration of a four-wheel rover">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../media/mark.svg">
+
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reconstructing a shape in MATLAB","description":"I traced a cross and reconstructed its outline using progressively more Fourier coefficients. Ten coefficients recovered the 44-point boundary with 0.017 pixels of RMS error.","url":"https://afwadh4701.github.io/projects/image-processing/","author":{"@type":"Person","name":"Afwadh Vezhapilly Basheer","url":"https://afwadh4701.github.io/"}}</script>
+<script defer src="../../portfolio.js"></script>
+</head><body id="top" class="case shape">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../../index.html#top" aria-label="Afwadh Basheer, home"><img width="36" height="36" alt="" src="../../media/mark.svg">Afwadh Basheer</a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg>Menu</button>
+<nav aria-label="Main" id="nav"><a href="../../index.html#work" class="">Projects</a>
+<a href="../../index.html#about" class="">About</a>
+<a href="../../index.html#skills" class="">Skills</a>
+<a href="../../index.html#experience" class="">Experience</a>
+<a href="../../index.html#education" class="">Education</a>
+<a href="#contact" class="">Contact</a></nav>
+<a href="../../Afwadh_Vezhapilly_Basheer_Robotics_Resume.pdf" class="compact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Résumé</a>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap study"><div class="trail"><a href="../../index.html#work" class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All projects</a><button type="button" data-share><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy project link</button></div>
+ <div class="case-intro"><p class="kicker">Image processing · Numerical study</p><h1>Reconstructing a shape in MATLAB</h1><p class="large">How much of a shape can I discard before its corners disappear?</p><p class="tools">MATLAB · Fourier descriptors · Wavelets</p>
+ <div class="actions"><a href="https://github.com/Afwadh4701/matlab-image-processing" class="primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>View repository</a><a href="#sources" class="outline">Project files</a></div></div>
+ <div class="case-body">
+ <div class="narrative"><h2>The problem</h2><p>A shape descriptor needs to preserve the parts that distinguish an object. For a cross, the inside corners are easy to lose when the outline is simplified.</p><h2>My contribution</h2><p>I traced a cross and reconstructed its outline using progressively more Fourier coefficients.</p><h3>Trace the contour</h3><p>I followed the connected edge of a binary cross and stored each of the 44 coordinate pairs as a complex number.</p>
+<h3>Rebuild the outline</h3><p>I took the Fourier transform and kept the coefficients with the largest magnitudes. I compared each reconstructed point to the corresponding original point after the inverse transform.</p>
+<h3>Test other representations</h3><p>I also compared skeleton extraction on nine masks and image compression with FFT, DCT, Haar and db4. I used PSNR and SSIM to compare reconstructions at six retention settings.</p></div>
+ <div class="visuals"><section aria-label="Project evidence" class="gallery">
+ 
+ <figure id="view-0" >
+ <a href="../../media/descriptor-comparison.png" aria-label="Full image, Boundary comparison"><img src="../../media/descriptor-comparison.png" width="1590" height="558" alt="The original outline and reconstructions using 2, 4, 6 and 10 coefficients. This existing numerical check uses the same points as the MATLAB script." ></a>
+ <figcaption id="cap-0">The original outline and reconstructions using 2, 4, 6 and 10 coefficients. This existing numerical check uses the same points as the MATLAB script.</figcaption></figure>
+ </section></div>
+ </div>
+ <div class="takeaway"><p class="kicker">What I found</p><h2>Ten coefficients recovered the 44-point boundary with 0.017 pixels of RMS error.</h2><p>Two coefficients produced a near circle. Four brought back the arms. With ten, the root mean square displacement fell from 1.248 to 0.017 pixels. In a separate recognition experiment, a four-epoch digit classifier reached 93.08% validation accuracy.</p><h3>Limits and next test</h3><p>The outline result describes one shape. The number of retained coefficients alone cannot tell me how many bytes a compressed file will occupy. The digit experiment also used a random split. I would repeat the boundary comparison on several silhouettes and compare errors at the corners separately.</p></div>
+ <section id="sources"><h2>Project files</h2><div class="actions"><a aria-label="View repository for Reconstructing a shape in MATLAB" href="https://github.com/Afwadh4701/matlab-image-processing" class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>View repository</a><a href="https://github.com/Afwadh4701/matlab-image-processing/blob/main/transforms/fourier_boundary.m" class="source">Boundary code</a>
+<a href="https://github.com/Afwadh4701/matlab-image-processing/blob/main/transforms/transform_compression.m" class="source">Compression study</a>
+<a href="https://github.com/Afwadh4701/matlab-image-processing/blob/main/skeletons/compare_skeletons.m" class="source">Skeleton methods</a>
+<a href="https://github.com/Afwadh4701/matlab-image-processing/blob/main/enhancement/digit_classifier.m" class="source">Digit classifier</a></div></section>
+ <div class="next"><p class="kicker">Next project</p><a href="../../projects/letter-sorting/index.html" class="next-title">Letter sorting gantry</a></div></article></main>
+<footer id="contact" class="band"><div class="wrap">
+<p class="kicker">Contact</p><h2>Get in touch</h2>
+<p>For robotics, automation or embedded systems work, you can reach me by email.</p>
+<div class="actions"><a class="email" href="mailto:afwadh@gmail.com">afwadh@gmail.com</a><button type="button" data-copy="afwadh@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy email</button></div>
+<div class="bottom"><a href="https://github.com/Afwadh4701" class="social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>GitHub</a><a href="https://www.linkedin.com/in/afwadh/" class="social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM7.5 10v7m0-10v.1m4 9.9v-7m0 3a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a><a class="social" href="../../Afwadh_Vezhapilly_Basheer_Robotics_Resume.pdf" download><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Download résumé (PDF)</a><a href="#top">Back to top</a></div></div></footer>
+<div id="notice" role="status"></div>
+</body></html>

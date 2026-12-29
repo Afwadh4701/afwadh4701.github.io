@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agricultural rover navigation | Afwadh Vezhapilly Basheer</title>
+<meta name="description" content="I built three Gazebo worlds and added a controller that slows the rover when the ground disrupts its motion. DWA finished sooner in 23 of 24 conditions. TEB stopped closer in all 24.">
+<meta name="theme-color" content="#081315"><link rel="canonical" href="https://afwadh4701.github.io/projects/rover-navigation/">
+<meta property="og:title" content="Agricultural rover navigation | Afwadh Vezhapilly Basheer"><meta property="og:type" content="article">
+<meta property="og:description" content="I built three Gazebo worlds and added a controller that slows the rover when the ground disrupts its motion. DWA finished sooner in 23 of 24 conditions. TEB stopped closer in all 24."><meta property="og:url" content="https://afwadh4701.github.io/projects/rover-navigation/">
+<meta property="og:image" content="https://afwadh4701.github.io/media/share.png"><meta property="og:image:alt" content="Afwadh Vezhapilly Basheer and a technical illustration of a four-wheel rover">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../media/mark.svg">
+
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Agricultural rover navigation","description":"I built three Gazebo worlds and added a controller that slows the rover when the ground disrupts its motion. DWA finished sooner in 23 of 24 conditions. TEB stopped closer in all 24.","url":"https://afwadh4701.github.io/projects/rover-navigation/","author":{"@type":"Person","name":"Afwadh Vezhapilly Basheer","url":"https://afwadh4701.github.io/"}}</script>
+<script defer src="../../portfolio.js"></script>
+</head><body id="top" class="case rover">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../../index.html#top" aria-label="Afwadh Basheer, home"><img width="36" height="36" alt="" src="../../media/mark.svg">Afwadh Basheer</a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg>Menu</button>
+<nav aria-label="Main" id="nav"><a href="../../index.html#work" class="">Projects</a>
+<a href="../../index.html#about" class="">About</a>
+<a href="../../index.html#skills" class="">Skills</a>
+<a href="../../index.html#experience" class="">Experience</a>
+<a href="../../index.html#education" class="">Education</a>
+<a href="#contact" class="">Contact</a></nav>
+<a href="../../Afwadh_Vezhapilly_Basheer_Robotics_Resume.pdf" class="compact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Résumé</a>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap study"><div class="trail"><a href="../../index.html#work" class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All projects</a><button type="button" data-share><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy project link</button></div>
+ <div class="case-intro"><p class="kicker">MSc dissertation · Gazebo simulation</p><h1>Agricultural rover navigation</h1><p class="large">Which planner finishes first, and which stops closest to the goal? I tested both on a simulated farm track.</p><p class="tools">ROS Noetic · Gazebo 11 · Python</p>
+ <div class="actions"><a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros" class="primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>View repository</a><a href="#experiment" class="outline">Compare 24 conditions</a></div></div>
+ <div class="case-body">
+ <div class="narrative"><h2>The problem</h2><p>A short crossing can still end with the rover too far from its target. I wanted to measure the time and the final miss separately, especially where loose sand and shallow ruts made the wheels harder to control.</p><h2>My contribution</h2><p>I built three Gazebo worlds and added a controller that slows the rover when the ground disrupts its motion.</p><h3>One route, two planners</h3><p>I used a four-wheel Jackal model with ROS move_base. Navfn planned the global route. I switched the local planner between the Dynamic Window Approach (DWA) and the Timed Elastic Band (TEB) to choose the motion commands.</p>
+<h3>Three simulated environments</h3><p>I started with a baseline farm lane, added uneven terrain and then tested a noisier world with a low-friction sand patch and scattered ruts. I recorded runs with rosbag and checked the route in RViz.</p>
+<h3>A separate speed controller</h3><p>My Python monitor compared commanded speed with odometry as a proxy for wheel slip. It combined speed mismatch and roughness with weights of 65% and 35%. The supervisor used dynamic_reconfigure to adjust DWA speed and acceleration limits while the planner kept control of the route.</p></div>
+ <div class="visuals"><section aria-label="Project evidence" class="gallery">
+ <div role="group" aria-label="Choose evidence" class="options"><button type="button" data-media aria-pressed="true" aria-controls="view-0">Track layout</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-1">Speed</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-2">Duration</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-3">Risk</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-4">Roughness</button></div>
+ <figure id="view-0" >
+ <a href="../../media/terrain.svg" aria-label="Full image, Track layout"><img src="../../media/terrain.svg" width="900" height="485" alt="Plan of the third simulation world. The short marks inside the 15 m sand patch show ten shallow ruts. The thin parallel lines mark the irrigation boundaries." ></a>
+ <figcaption id="cap-0">Plan of the third simulation world. The short marks inside the 15 m sand patch show ten shallow ruts. The thin parallel lines mark the irrigation boundaries.</figcaption></figure>
+<figure id="view-1" hidden>
+ <a href="../../media/supervisor_odom_speed_comparison.png" aria-label="Full image, Speed"><img src="../../media/supervisor_odom_speed_comparison.png" width="2700" height="1500" alt="Mean odometry speed decreased on all three supervised crossings." loading="lazy"></a>
+ <figcaption id="cap-1">Mean odometry speed decreased on all three supervised crossings.</figcaption></figure>
+<figure id="view-2" hidden>
+ <a href="../../media/supervisor_duration_comparison.png" aria-label="Full image, Duration"><img src="../../media/supervisor_duration_comparison.png" width="2700" height="1500" alt="On the diagonal route, the crossing took 84.36 s with the supervisor and 75.08 s without it." loading="lazy"></a>
+ <figcaption id="cap-2">On the diagonal route, the crossing took 84.36 s with the supervisor and 75.08 s without it.</figcaption></figure>
+<figure id="view-3" hidden>
+ <a href="../../media/supervisor_mean_risk_comparison.png" aria-label="Full image, Risk"><img src="../../media/supervisor_mean_risk_comparison.png" width="2700" height="1500" alt="Mean risk fell on the normal and diagonal runs. It rose from 0.1046 to 0.1069 on the higher-speed run." loading="lazy"></a>
+ <figcaption id="cap-3">Mean risk fell on the normal and diagonal runs. It rose from 0.1046 to 0.1069 on the higher-speed run.</figcaption></figure>
+<figure id="view-4" hidden>
+ <a href="../../media/supervisor_mean_roughness_comparison.png" aria-label="Full image, Roughness"><img src="../../media/supervisor_mean_roughness_comparison.png" width="2700" height="1500" alt="The original comparison shows how much the rover’s motion varied on each crossing." loading="lazy"></a>
+ <figcaption id="cap-4">The original comparison shows how much the rover’s motion varied on each crossing.</figcaption></figure>
+ </section><section class="experiment" id="experiment">
+ <p class="kicker">Experiment explorer</p><h2>Compare the planners</h2>
+ <p>Choose a condition to compare elapsed time, distance from the goal and path length. The values are means over the accepted runs for each planner.</p>
+ <label for="trial">Test condition</label><select id="trial"><optgroup label="Baseline farm"><option value="S1E01" >S1E01 · Normal speed</option>
+<option value="S1E02" >S1E02 · Reduced speed</option>
+<option value="S1E03" >S1E03 · Higher speed</option>
+<option value="S1E04" >S1E04 · Start shifted left</option>
+<option value="S1E05" >S1E05 · Start shifted right</option>
+<option value="S1E06" >S1E06 · Diagonal route</option>
+<option value="S1E07" >S1E07 · Turn</option>
+<option value="S1E08" >S1E08 · Rut crossing</option>
+<option value="S1E09" >S1E09 · Irrigation obstacle</option>
+<option value="S1E10" >S1E10 · 16 m single goal</option>
+<option value="S1E11" >S1E11 · Full soft-sand crossing</option>
+<option value="S1E12" >S1E12 · Obstacle avoidance</option></optgroup>
+<optgroup label="Uneven terrain"><option value="S2E01" >S2E01 · Normal speed</option>
+<option value="S2E02" >S2E02 · Reduced speed</option>
+<option value="S2E03" >S2E03 · Higher speed</option>
+<option value="S2E04" >S2E04 · Start shifted left</option>
+<option value="S2E05" >S2E05 · Start shifted right</option>
+<option value="S2E06" >S2E06 · Diagonal crossing</option></optgroup>
+<optgroup label="High-noise terrain"><option value="S3E01" >S3E01 · Normal speed</option>
+<option value="S3E02" >S3E02 · Reduced speed</option>
+<option value="S3E03" >S3E03 · Higher speed</option>
+<option value="S3E04" >S3E04 · Start shifted left</option>
+<option value="S3E05" >S3E05 · Start shifted right</option>
+<option value="S3E06" selected>S3E06 · Diagonal crossing</option></optgroup></select>
+ <div aria-live="polite" id="comparison">
+ <div data-trial="S1E01" hidden>
+  <p class="meta">Baseline farm · 3 runs per planner</p>
+  <table><caption>S1E01 · Normal speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>51.896</td><td>96.412</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3371</td><td>0.2652</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.1806</td><td>15.9427</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>44.516 s</b> sooner. TEB stopped <b>7.19 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E02" hidden>
+  <p class="meta">Baseline farm · 3 runs per planner</p>
+  <table><caption>S1E02 · Reduced speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>62.664</td><td>84.077</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3394</td><td>0.2681</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7251</td><td>15.9413</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>21.413 s</b> sooner. TEB stopped <b>7.13 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E03" hidden>
+  <p class="meta">Baseline farm · 3 runs per planner</p>
+  <table><caption>S1E03 · Higher speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>47.564</td><td>93.029</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3382</td><td>0.2683</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7304</td><td>15.99</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>45.465 s</b> sooner. TEB stopped <b>6.99 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E04" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E04 · Start shifted left</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>62.536</td><td>81.728</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3354</td><td>0.2675</td></tr>
+<tr><th scope="row">Path (m)</th><td>16.2217</td><td>15.9715</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>19.192 s</b> sooner. TEB stopped <b>6.79 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E05" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E05 · Start shifted right</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>52.344</td><td>96.472</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3312</td><td>0.2745</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7628</td><td>15.9907</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>44.128 s</b> sooner. TEB stopped <b>5.67 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E06" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E06 · Diagonal route</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>53.135</td><td>85.577</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3403</td><td>0.2736</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7763</td><td>16.0672</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>32.442 s</b> sooner. TEB stopped <b>6.67 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E07" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E07 · Turn</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>52.34</td><td>81.075</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3332</td><td>0.2676</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7724</td><td>15.9912</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>28.735 s</b> sooner. TEB stopped <b>6.56 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E08" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E08 · Rut crossing</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>51.828</td><td>95.077</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3394</td><td>0.2744</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7023</td><td>15.9651</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>43.249 s</b> sooner. TEB stopped <b>6.50 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E09" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E09 · Irrigation obstacle</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>51.443</td><td>81.324</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3358</td><td>0.2691</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7479</td><td>15.9746</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>29.881 s</b> sooner. TEB stopped <b>6.67 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E10" hidden>
+  <p class="meta">Baseline farm · 3 runs per planner</p>
+  <table><caption>S1E10 · 16 m single goal</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>47.902</td><td>62.534</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3368</td><td>0.2644</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.8036</td><td>15.8623</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>14.632 s</b> sooner. TEB stopped <b>7.24 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E11" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E11 · Full soft-sand crossing</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>26.463</td><td>23.4</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3429</td><td>0.2659</td></tr>
+<tr><th scope="row">Path (m)</th><td>6.4672</td><td>6.571</td></tr>
+  </tbody></table>
+  <p>TEB finished <b>3.063 s</b> sooner. TEB stopped <b>7.70 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S1E12" hidden>
+  <p class="meta">Baseline farm · 1 run per planner</p>
+  <table><caption>S1E12 · Obstacle avoidance</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>48.901</td><td>82.518</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.3427</td><td>0.2696</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.7507</td><td>16.7005</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>33.617 s</b> sooner. TEB stopped <b>7.31 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario1/dwa_vs_teb_scenario1_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S2E01" hidden>
+  <p class="meta">Uneven terrain · 3 runs per planner</p>
+  <table><caption>S2E01 · Normal speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>75.995</td><td>107.758</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.339</td><td>0.267</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.663</td><td>16.289</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>31.763 s</b> sooner. TEB stopped <b>7.20 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario2/scenario2_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S2E02" hidden>
+  <p class="meta">Uneven terrain · 3 runs per planner</p>
+  <table><caption>S2E02 · Reduced speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>58.997</td><td>103.228</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.34</td><td>0.27</td></tr>
+<tr><th scope="row">Path (m)</th><td>16.449</td><td>16.311</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>44.231 s</b> sooner. TEB stopped <b>7.00 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario2/scenario2_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S2E03" hidden>
+  <p class="meta">Uneven terrain · 3 runs per planner</p>
+  <table><caption>S2E03 · Higher speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>59.997</td><td>119.578</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.338</td><td>0.273</td></tr>
+<tr><th scope="row">Path (m)</th><td>16.53</td><td>16.376</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>59.581 s</b> sooner. TEB stopped <b>6.50 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario2/scenario2_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S2E04" hidden>
+  <p class="meta">Uneven terrain · 1 run per planner</p>
+  <table><caption>S2E04 · Start shifted left</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>55.931</td><td>85.879</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.339</td><td>0.271</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.902</td><td>16.038</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>29.948 s</b> sooner. TEB stopped <b>6.80 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario2/scenario2_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S2E05" hidden>
+  <p class="meta">Uneven terrain · 1 run per planner</p>
+  <table><caption>S2E05 · Start shifted right</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>60.825</td><td>101.529</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.33</td><td>0.268</td></tr>
+<tr><th scope="row">Path (m)</th><td>16.366</td><td>16.113</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>40.704 s</b> sooner. TEB stopped <b>6.20 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario2/scenario2_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S2E06" hidden>
+  <p class="meta">Uneven terrain · 1 run per planner</p>
+  <table><caption>S2E06 · Diagonal crossing</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>54.229</td><td>127.876</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.34</td><td>0.272</td></tr>
+<tr><th scope="row">Path (m)</th><td>15.901</td><td>16.16</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>73.647 s</b> sooner. TEB stopped <b>6.80 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario2/scenario2_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S3E01" hidden>
+  <p class="meta">High-noise terrain · 3 runs per planner</p>
+  <table><caption>S3E01 · Normal speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>68.102</td><td>104.366</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.339</td><td>0.209</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.499</td><td>18.631</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>36.264 s</b> sooner. TEB stopped <b>13.00 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario3/scenario3_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S3E02" hidden>
+  <p class="meta">High-noise terrain · 3 runs per planner</p>
+  <table><caption>S3E02 · Reduced speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>86.35</td><td>132.912</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.336</td><td>0.22</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.424</td><td>18.672</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>46.562 s</b> sooner. TEB stopped <b>11.60 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario3/scenario3_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S3E03" hidden>
+  <p class="meta">High-noise terrain · 3 runs per planner</p>
+  <table><caption>S3E03 · Higher speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>70.155</td><td>99.715</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.336</td><td>0.213</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.619</td><td>18.72</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>29.560 s</b> sooner. TEB stopped <b>12.30 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario3/scenario3_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S3E04" hidden>
+  <p class="meta">High-noise terrain · 1 run per planner</p>
+  <table><caption>S3E04 · Start shifted left</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>72.273</td><td>111.605</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.338</td><td>0.206</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.367</td><td>18.513</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>39.332 s</b> sooner. TEB stopped <b>13.20 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario3/scenario3_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S3E05" hidden>
+  <p class="meta">High-noise terrain · 1 run per planner</p>
+  <table><caption>S3E05 · Start shifted right</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>72.655</td><td>100.463</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.342</td><td>0.216</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.286</td><td>18.488</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>27.808 s</b> sooner. TEB stopped <b>12.60 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario3/scenario3_dwa_vs_teb_comparison.csv" class="source">View source table</a></div>
+<div data-trial="S3E06" >
+  <p class="meta">High-noise terrain · 1 run per planner</p>
+  <table><caption>S3E06 · Diagonal crossing</caption><thead><tr><th scope="col">Measure</th><th scope="col">DWA</th><th scope="col">TEB</th></tr></thead><tbody>
+  <tr><th scope="row">Time (s)</th><td>75.076</td><td>109.827</td></tr>
+<tr><th scope="row">Goal error (m)</th><td>0.34</td><td>0.215</td></tr>
+<tr><th scope="row">Path (m)</th><td>18.54</td><td>18.697</td></tr>
+  </tbody></table>
+  <p>DWA finished <b>34.751 s</b> sooner. TEB stopped <b>12.50 cm</b> closer to the goal.</p>
+  <a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/scenario3/scenario3_dwa_vs_teb_comparison.csv" class="source">View source table</a></div></div></section></div>
+ </div>
+ <div class="takeaway"><p class="kicker">What I found</p><h2>DWA finished sooner in 23 of 24 conditions. TEB stopped closer in all 24.</h2><p>TEB also finished first on the full sand crossing, S1E11. That route was shorter than the long lane tests. I compare planners within each condition because route lengths and repeat counts vary.</p><p>On the diagonal crossing, the supervisor reduced mean speed from 0.2472 to 0.2183 m/s. That 11.7% reduction added 9.28 seconds to the trip.</p><h3>Limits and next test</h3><p>I ran one supervised trial for each of three selected conditions. The rover slowed in all three, but mean risk rose slightly in the higher-speed trial. These simulations cannot establish field safety. I would repeat the supervised runs and compare the slip proxy with an independent ground-speed measurement.</p></div>
+ <section id="sources"><h2>Project files</h2><div class="actions"><a aria-label="View repository for Agricultural rover navigation" href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros" class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>View repository</a><a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/docs/METHODOLOGY.md" class="source">Method</a>
+<a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/docs/REPRODUCIBILITY.md" class="source">Simulation setup</a>
+<a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/scripts/safety_velocity_supervisor.py" class="source">Velocity supervisor</a>
+<a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/blob/main/analysis/safety_supervisor/scenario3_dwa_baseline_vs_supervisor_comparison.md" class="source">Supervisor results</a>
+<a href="https://github.com/Afwadh4701/agricultural-robot-navigation-ros/tree/main/analysis" class="source">All experiment tables</a></div></section>
+ <div class="next"><p class="kicker">Next project</p><a href="../../projects/machine-vision/index.html" class="next-title">Tracking a moving cup</a></div></article></main>
+<footer id="contact" class="band"><div class="wrap">
+<p class="kicker">Contact</p><h2>Get in touch</h2>
+<p>For robotics, automation or embedded systems work, you can reach me by email.</p>
+<div class="actions"><a class="email" href="mailto:afwadh@gmail.com">afwadh@gmail.com</a><button type="button" data-copy="afwadh@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy email</button></div>
+<div class="bottom"><a href="https://github.com/Afwadh4701" class="social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>GitHub</a><a href="https://www.linkedin.com/in/afwadh/" class="social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM7.5 10v7m0-10v.1m4 9.9v-7m0 3a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a><a class="social" href="../../Afwadh_Vezhapilly_Basheer_Robotics_Resume.pdf" download><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Download résumé (PDF)</a><a href="#top">Back to top</a></div></div></footer>
+<div id="notice" role="status"></div>
+</body></html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="224" viewBox="0 0 360 224">
+<title>Tracking schematic. Search window from the detector and the first centroid at 0.2 seconds. Cup outline is illustrative.</title>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#264749"/></pattern>
+<linearGradient id="alloy" x2="1" y2=".25"><stop stop-color="#163638"/><stop offset=".6" stop-color="#245a5c"/><stop offset="1" stop-color="#103638"/></linearGradient>
+</defs>
+<rect width="360" height="224" fill="#0a2023"/><rect width="360" height="224" fill="url(#grid)"/>
+<g stroke="#7ce6cc" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+
+<g transform="translate(20 22)">
+ <g stroke="#457877" stroke-width="1.5" stroke-dasharray="3 5">
+ <rect x="73.60000000000001" y="39.6" width="214.39999999999998" height="108"/>
+ <path d="M0 91.68H320 M163.01 2V178"/>
+ </g>
+ <g stroke="#7ce6cc" stroke-width="3.2">
+ <path d="M95.60000000000001 39.6h-22v22 M266 39.6h22v22 M95.60000000000001 147.6h-22v-22 M266 147.6h22v-22"/>
+ </g>
+ <g transform="translate(163.01 91.68)">
+  <path d="M34 -18C79 -37 76 23 34 23L34 13C63 13 64 -18 34 -7Z" fill="#153f40" stroke-width="2.7"/>
+  <path d="M-37 -31L-33 30C-30 45 30 45 33 30L37 -31Z" fill="url(#alloy)" stroke-width="2.7"/>
+  <ellipse cy="-31" rx="37" ry="9.5" fill="#0e292d" stroke-width="2.7"/>
+  <path d="M-28 -15l2 35" stroke="#7ce6cc" stroke-width="4" opacity=".5"/>
+  <circle r="13" stroke="#ffbd66" stroke-width="1.7"/>
+  <path d="M-21 0h12m18 0h12M0 -21v12m0 18v12" stroke="#ffbd66"/>
+  <circle r="3.8" fill="#ffbd66" stroke="none"/>
+ </g>
+ <g transform="translate(18 73)" stroke="#a4c8c7"><rect x="-4" y="2" width="33" height="30" rx="4" fill="#1c393d"/><path d="M6 2l3-6h10l4 6"/><circle cx="12" cy="17" r="8.5" stroke="#ffbd66"/></g>
+</g>
+</g></svg>

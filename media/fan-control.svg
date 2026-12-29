@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="224" viewBox="0 0 360 224">
+<title>Fan control schematic. A temperature reading enters the controller and a motor driver powers the fan.</title>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#264749"/></pattern>
+<linearGradient id="alloy" x2="1" y2=".25"><stop stop-color="#163638"/><stop offset=".6" stop-color="#245a5c"/><stop offset="1" stop-color="#103638"/></linearGradient>
+</defs>
+<rect width="360" height="224" fill="#0a2023"/><rect width="360" height="224" fill="url(#grid)"/>
+<g stroke="#7ce6cc" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+
+<g stroke="#568c85" stroke-width="2">
+ <path d="M43 61V45H142V70M44 163v16h99v-25" stroke-dasharray="2 6"/>
+ <path d="M59 112h50m50 0h21v-13h21" stroke="#ffbd66" stroke-width="3"/>
+ <path d="M99 106l8 6-8 6m94-25 7 6-7 6" stroke="#ffbd66" stroke-width="3"/>
+</g>
+<path d="M32 119V73a11 11 0 0 1 22 0v46a22 22 0 1 1-22 0Z" fill="#0d2b2c" stroke-width="3"/>
+<circle cx="43" cy="138" r="12" fill="#ffbd66" stroke="none"/><path d="M43 138V91" stroke="#ffbd66" stroke-width="6"/>
+<path d="M61 74h11m-11 9h6m-6 9h11m-11 9h6" stroke-width="2"/>
+<path d="M108 87h57v51h-57z" fill="url(#alloy)"/><rect x="120" y="99" width="33" height="27" rx="2" stroke="#8cc6bd" fill="#102729"/>
+<circle cx="125" cy="104" r="2.4" fill="#ffbd66" stroke="none"/>
+<path d="M116 80v7m10-7v7m10-7v7m10-7v7m10-7v7M116 138v7m10-7v7m10-7v7m10-7v7m10-7v7"/>
+<g transform="translate(268 112)">
+ <rect x="-66" y="-66" width="132" height="132" rx="13" fill="#123537" stroke-width="2.7"/>
+ <circle r="58" fill="#0b2225" stroke="#557d7d"/>
+ <g fill="#0a2023" stroke="#9dbcb8"><circle cx="-55" cy="-55" r="4"/><circle cx="55" cy="-55" r="4"/><circle cx="-55" cy="55" r="4"/><circle cx="55" cy="55" r="4"/></g>
+ <path transform="rotate(0.0000)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/><path transform="rotate(51.4286)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/><path transform="rotate(102.8571)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/><path transform="rotate(154.2857)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/><path transform="rotate(205.7143)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/><path transform="rotate(257.1429)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/><path transform="rotate(308.5714)" d="M-5 -11Q-21 -41 5 -48Q20 -52 23 -40Q7 -30 9 -13Z" fill="#30746d" stroke-width="1.7"/>
+ <circle r="16" fill="#153a3a" stroke-width="2.6"/><circle r="7" fill="#ffbd66" stroke="none"/>
+</g>
+</g></svg>

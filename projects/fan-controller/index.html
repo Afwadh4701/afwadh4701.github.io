@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature-controlled fan | Afwadh Vezhapilly Basheer</title>
+<meta name="description" content="I wired the sensor, display and motor driver, wrote the firmware and built the Python dashboard. At 25 °C, the board reported a PWM command of 116 out of 255.">
+<meta name="theme-color" content="#081315"><link rel="canonical" href="https://afwadh4701.github.io/projects/fan-controller/">
+<meta property="og:title" content="Temperature-controlled fan | Afwadh Vezhapilly Basheer"><meta property="og:type" content="article">
+<meta property="og:description" content="I wired the sensor, display and motor driver, wrote the firmware and built the Python dashboard. At 25 °C, the board reported a PWM command of 116 out of 255."><meta property="og:url" content="https://afwadh4701.github.io/projects/fan-controller/">
+<meta property="og:image" content="https://afwadh4701.github.io/media/share.png"><meta property="og:image:alt" content="Afwadh Vezhapilly Basheer and a technical illustration of a four-wheel rover">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../media/mark.svg">
+
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Temperature-controlled fan","description":"I wired the sensor, display and motor driver, wrote the firmware and built the Python dashboard. At 25 °C, the board reported a PWM command of 116 out of 255.","url":"https://afwadh4701.github.io/projects/fan-controller/","author":{"@type":"Person","name":"Afwadh Vezhapilly Basheer","url":"https://afwadh4701.github.io/"}}</script>
+<script defer src="../../portfolio.js"></script>
+</head><body id="top" class="case fan">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../../index.html#top" aria-label="Afwadh Basheer, home"><img width="36" height="36" alt="" src="../../media/mark.svg">Afwadh Basheer</a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg>Menu</button>
+<nav aria-label="Main" id="nav"><a href="../../index.html#work" class="">Projects</a>
+<a href="../../index.html#about" class="">About</a>
+<a href="../../index.html#skills" class="">Skills</a>
+<a href="../../index.html#experience" class="">Experience</a>
+<a href="../../index.html#education" class="">Education</a>
+<a href="#contact" class="">Contact</a></nav>
+<a href="../../Afwadh_Vezhapilly_Basheer_Robotics_Resume.pdf" class="compact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Résumé</a>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap study"><div class="trail"><a href="../../index.html#work" class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All projects</a><button type="button" data-share><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy project link</button></div>
+ <div class="case-intro"><p class="kicker">Embedded systems · Hardware prototype</p><h1>Temperature-controlled fan</h1><p class="large">I wanted a fan that responds to room temperature and still lets an operator take control from a laptop.</p><p class="tools">Embedded C · ATmega328P · Tkinter</p>
+ <div class="actions"><a href="https://github.com/Afwadh4701/temperature-controlled-fan-system" class="primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>View repository</a><a href="#sources" class="outline">Project files</a></div></div>
+ <div class="case-body">
+ <div class="narrative"><h2>The problem</h2><p>The fan needed to work on its own while giving the operator a way to check a reading, change a threshold or set the output directly.</p><h2>My contribution</h2><p>I wired the sensor, display and motor driver, wrote the firmware and built the Python dashboard.</p><h3>Sense and display</h3><p>I connected a DHT11 temperature and humidity sensor and an I²C LCD to an Arduino Uno. The ATmega328P reads the sensor and drives the DC fan through an L293D motor driver.</p>
+<h3>Set the output</h3><p>I used pulse-width modulation (PWM) to control the motor command. In automatic mode the firmware uses integer steps between two temperature thresholds. Manual mode holds the command selected by the operator.</p>
+<h3>Check the serial link</h3><p>At 9,600 baud, the board sends the temperature, humidity and output command over UART. I wrote a Tkinter interface to plot these readings, switch modes and export sessions.</p></div>
+ <div class="visuals"><section aria-label="Project evidence" class="gallery">
+ <div role="group" aria-label="Choose evidence" class="options"><button type="button" data-media aria-pressed="true" aria-controls="view-0">Running</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-1">Stopped</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-2">Serial capture</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-3">Circuit</button>
+<button type="button" data-media aria-pressed="false" aria-controls="view-4">Dashboard</button></div>
+ <figure id="view-0" >
+ <a href="../../media/hardware-running.jpg" aria-label="Full image, Running"><img src="../../media/hardware-running.jpg" width="960" height="1280" alt="My prototype with the fan running, the motor driver, sensor and LCD." ></a>
+ <figcaption id="cap-0">My prototype with the fan running, the motor driver, sensor and LCD.</figcaption></figure>
+<figure id="view-1" hidden>
+ <a href="../../media/hardware-idle.jpg" aria-label="Full image, Stopped"><img src="../../media/hardware-idle.jpg" width="960" height="1280" alt="The same prototype with the fan stationary." loading="lazy"></a>
+ <figcaption id="cap-1">The same prototype with the fan stationary.</figcaption></figure>
+<figure id="view-2" hidden>
+ <a href="../../media/serial-capture.png" aria-label="Full image, Serial capture"><img src="../../media/serial-capture.png" width="504" height="249" alt="The original UART capture shows the three values 25, 68 and 116." loading="lazy"></a>
+ <figcaption id="cap-2">The original UART capture shows the three values 25, 68 and 116.</figcaption></figure>
+<figure id="view-3" hidden>
+ <a href="../../media/circuit-schematic.png" aria-label="Full image, Circuit"><img src="../../media/circuit-schematic.png" width="885" height="686" alt="Original prototype schematic. Use the wiring guide below for the revised firmware pin map." loading="lazy"></a>
+ <figcaption id="cap-3">Original prototype schematic. Use the wiring guide below for the revised firmware pin map.</figcaption></figure>
+<figure id="view-4" hidden>
+ <a href="../../media/gui-analytics.png" aria-label="Full image, Dashboard"><img src="../../media/gui-analytics.png" width="1919" height="1015" alt="The desktop dashboard plots temperature, humidity and the PWM command." loading="lazy"></a>
+ <figcaption id="cap-4">The desktop dashboard plots temperature, humidity and the PWM command.</figcaption></figure>
+ </section><section class="experiment"><p class="kicker">Firmware calculation</p><h2>Try the temperature rule</h2><p>Move the slider to check the command with the default thresholds. This reproduces the automatic mode calculation. It does not connect to a board.</p>
+ <label for="temp">Temperature in °C</label><input type="range" id="temp" min="18" max="35" value="25"><output for="temp" id="command">25 °C · PWM 116 / 255</output>
+ <p>Below 24 °C the command is zero. It starts at 100 at 24 °C and jumps to full output at 30 °C.</p></section></div>
+ </div>
+ <div class="takeaway"><p class="kicker">What I found</p><h2>At 25 °C, the board reported a PWM command of 116 out of 255.</h2><p>My serial capture shows 25 °C, 68% relative humidity and a command of 116. That value matches the integer calculation in the firmware.</p><h3>Limits and next test</h3><p>The circuit has no rotation sensor. The command tells me how I drove the motor, but I cannot infer its revolutions per minute from that value alone. I would add a tachometer to compare commanded output with measured speed under load.</p></div>
+ <section id="sources"><h2>Project files</h2><div class="actions"><a aria-label="View repository for Temperature-controlled fan" href="https://github.com/Afwadh4701/temperature-controlled-fan-system" class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>View repository</a><a href="https://youtu.be/PRpInFFTKfk" class="source">Watch prototype demo</a>
+<a href="https://github.com/Afwadh4701/temperature-controlled-fan-system/blob/main/firmware/control.h" class="source">Firmware logic</a>
+<a href="https://github.com/Afwadh4701/temperature-controlled-fan-system/blob/main/docs/hardware-overview.md" class="source">Wiring guide</a>
+<a href="https://github.com/Afwadh4701/temperature-controlled-fan-system/blob/main/docs/serial-protocol.md" class="source">Serial protocol</a>
+<a href="https://github.com/Afwadh4701/temperature-controlled-fan-system/blob/main/gui/pythonapp.py" class="source">Desktop code</a></div></section>
+ <div class="next"><p class="kicker">Next project</p><a href="../../projects/webots/index.html" class="next-title">Steering an e-puck around obstacles</a></div></article></main>
+<footer id="contact" class="band"><div class="wrap">
+<p class="kicker">Contact</p><h2>Get in touch</h2>
+<p>For robotics, automation or embedded systems work, you can reach me by email.</p>
+<div class="actions"><a class="email" href="mailto:afwadh@gmail.com">afwadh@gmail.com</a><button type="button" data-copy="afwadh@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy email</button></div>
+<div class="bottom"><a href="https://github.com/Afwadh4701" class="social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 21v-3c0-.8.2-1.5.6-2-3.7-.5-6.1-2-6.1-6 0-1.1.4-2.4 1.4-3.4C4.6 5.7 4.4 4.7 5 3c1.9 0 3.1 1.1 4 1.5a11 11 0 0 1 6 0C16 4 17.3 3 19 3c.6 1.7.4 2.7.1 3.6 1 1 1.4 2.3 1.4 3.4 0 4-2.4 5.5-6.1 6 .4.5.6 1.2.6 2v3M9 19c-5 1-4-2-7-3"/></svg>GitHub</a><a href="https://www.linkedin.com/in/afwadh/" class="social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM7.5 10v7m0-10v.1m4 9.9v-7m0 3a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a><a class="social" href="../../Afwadh_Vezhapilly_Basheer_Robotics_Resume.pdf" download><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Download résumé (PDF)</a><a href="#top">Back to top</a></div></div></footer>
+<div id="notice" role="status"></div>
+</body></html>
